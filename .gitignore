@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.coverage
+htmlcov/
+.pytest_cache/
+mlruns/
+mlartifacts/
+mlflow.db
+data/logs/
+data/reference/
+/data/raw/transfers.csv
+
+.env
+.env.*
+!.env.example
