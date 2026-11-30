@@ -127,6 +127,7 @@ dvc push
 ## Screenshots
 
 Stored in `docs/screenshots/` (see the checklist in `docs/COMMIT_PLAN.md`).
+Screencshots included also in the doc 
 
 ## Use of AI
 
