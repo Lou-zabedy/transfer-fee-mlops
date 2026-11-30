@@ -130,4 +130,4 @@ Stored in `docs/screenshots/` (see the checklist in `docs/COMMIT_PLAN.md`).
 
 An AI assistant (Claude) was used to explore the dataset, propose the task and architecture, and to draft the
 code, tests, Docker/CI configuration and this README. All generated code was run, tested, reviewed and
-adapted by me; the quality gates above (tests, coverage, flake8, pyright) were verified by executing them.
+adapted by me and even there is something correct by me; the quality gates above (tests, coverage, flake8, pyright) were verified by executing them.
