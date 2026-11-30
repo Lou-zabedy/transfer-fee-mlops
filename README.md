@@ -79,6 +79,7 @@ curl -X POST localhost:8000/predict -H 'content-type: application/json' -d \
 
 ```bash
 python -m venv venv && source venv/bin/activate
+# Windows PowerShell: python -m venv venv; venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 pre-commit install --hook-type pre-commit --hook-type pre-push
 
