@@ -128,7 +128,13 @@ dvc push
 ## Screenshots
 
 Stored in `docs/screenshots/` (see the checklist in `docs/COMMIT_PLAN.md`).
-Screencshots included also in the doc 
+![MLflow](docs/screenshots/mlflow.png)
+![REST API](docs/screenshots/api.png)
+![Docker](docs/screenshots/docker.png)
+![Streamlit with Evidently report](docs/screenshots/streamlit1.png)
+![Airflow](docs/screenshots/airflow.png)
+![CI](docs/screenshots/CIgreen.png)
+
 
 ## Troubleshooting (Windows)
 
