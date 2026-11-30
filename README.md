@@ -130,6 +130,14 @@ dvc push
 Stored in `docs/screenshots/` (see the checklist in `docs/COMMIT_PLAN.md`).
 Screencshots included also in the doc 
 
+## Troubleshooting (Windows)
+
+- `source` and `&&` do not work in PowerShell: use `venv\Scripts\Activate.ps1` and run commands one per line.
+- Tests reading files fail with a cp1252 `UnicodeDecodeError`: always pass `encoding="utf-8"` when reading text files.
+- `docker` not recognized in VS Code: restart VS Code after installing Docker Desktop so it picks up the new PATH.
+- `no such host` while pulling images: this is a DNS problem; retry, change network, or set `"dns": ["8.8.8.8", "1.1.1.1"]` in Docker Desktop's Docker Engine settings.
+- The pre-push hook runs the full test suite (about 90 seconds); do not interrupt it.
+
 ## Use of AI
 
 An AI assistant (Claude) was used to explore the dataset, propose the task and architecture, and to draft the
