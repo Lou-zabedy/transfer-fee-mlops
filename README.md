@@ -102,7 +102,9 @@ Docker image build on every push and pull request.
 
 ### Data versioning (DVC)
 
+
 ```bash
+dvc pull                             # Restore the dataset
 dvc init
 dvc add data/raw/transfers.csv      # commit data/raw/transfers.csv.dvc
 dvc remote add -d storage <remote>  # e.g. a Google Drive or S3 remote

@@ -10,7 +10,6 @@ mlartifacts/
 mlflow.db
 data/logs/
 data/reference/
-/data/raw/transfers.csv
 
 .env
 .env.*
