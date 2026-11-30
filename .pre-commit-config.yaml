@@ -1,0 +1,23 @@
+# Install once:  pip install -r requirements-dev.txt && pre-commit install --hook-type pre-commit --hook-type pre-push
+repos:
+  - repo: local
+    hooks:
+      - id: flake8
+        name: flake8 (PEP8, max line length 120)
+        entry: flake8 src tests dashboard dags
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: pyright
+        name: pyright (strict, src only)
+        entry: pyright
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: pytest-coverage
+        name: pytest + coverage (fail under 95%)
+        entry: bash -c "coverage run -m pytest && coverage report"
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
