@@ -1,4 +1,5 @@
 # Football transfer fee prediction: MLOps semester project
+![CI](https://github.com/Lou-zabedy/transfer-fee-mlops/actions/workflows/ci.yml/badge.svg)
 **Author:** Louay Ben Lalahom (URRNVN) | **Date:** 2026-11-30
 Predicts the fee (EUR) of a **paid** football transfer from the player's market value, the two clubs and the
 transfer date. **Model quality is not the goal of this project**; the goal is a reproducible MLOps system that
