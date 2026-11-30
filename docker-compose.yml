@@ -1,0 +1,81 @@
+# Start everything with:  docker compose up --build
+x-app: &app
+  build: .
+  environment: &app-env
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    DATA_DIR: /app/data
+    API_URL: http://api:8000
+  volumes:
+    - ./data:/app/data
+
+services:
+  mlflow:
+    build: .
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts --serve-artifacts
+      --allowed-hosts "mlflow:5000,mlflow,localhost:5000,localhost,127.0.0.1:5000,127.0.0.1"
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    <<: *app
+    command: uvicorn src.api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  bootstrap:
+    <<: *app
+    # one-shot: trains the first model so /predict works right after `docker compose up`
+    command: python -m src.client bootstrap --url http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: "no"
+
+  streamlit:
+    <<: *app
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  airflow:
+    image: apache/airflow:2.10.5-python3.12
+    environment:
+      API_URL: http://api:8000
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    command: >
+      bash -c "airflow db migrate &&
+      airflow users create --username admin --password admin --firstname Admin --lastname User
+      --role Admin --email admin@example.com &&
+      (airflow scheduler &) && exec airflow webserver --port 8080"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  mlflow_data:
