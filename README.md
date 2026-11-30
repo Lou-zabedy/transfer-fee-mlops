@@ -138,6 +138,12 @@ Screencshots included also in the doc
 - `no such host` while pulling images: this is a DNS problem; retry, change network, or set `"dns": ["8.8.8.8", "1.1.1.1"]` in Docker Desktop's Docker Engine settings.
 - The pre-push hook runs the full test suite (about 90 seconds); do not interrupt it.
 
+## Known limitations (accepted technical debt)
+
+- The DVC remote is a local folder, so the raw dataset cannot be pulled by others; the processed dataset is committed instead.
+- One fix commit (pre-push hook for Windows) was committed directly to `main` instead of through a branch.
+- Drift-triggered retraining reuses the same data file; a production setup would first pull a new DVC data version.
+
 ## Use of AI
 
 An AI assistant (Claude) was used to explore the dataset, propose the task and architecture, and to draft the
